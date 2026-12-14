@@ -27,3 +27,28 @@ wtconf() {
   local wt="/mnt/c/Users/ithelpdesk1/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json"
   nvim "$wt" && cp "$wt" ~/dotfiles/windows-terminal/settings.json && echo "backed up to dotfiles"
 }
+
+# ---- completion menu ----
+zstyle ':completion:*' menu select                  # Tab twice gives a menu you move through with arrows
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # Tab ignores upper/lower case
+
+# ---- handy options ----
+setopt AUTO_CD             # type a folder name alone to go into it
+setopt HIST_IGNORE_SPACE   # a command starting with a space isn't saved to history
+
+# ---- smarter up/down arrows: search history by what you've typed ----
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+
+# ---- my shortcuts ----
+alias update='sudo pacman -Syu'
+alias dots='cd ~/dotfiles'
+alias reload='source ~/.zshrc'
+mkcd() { mkdir -p "$1" && cd "$1"; }   # make a folder and go into it
+
+# ---- plugins (syntax highlighting must stay last) ----
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
