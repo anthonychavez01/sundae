@@ -60,7 +60,7 @@
                 "hidden": false,
                 "name": "archlinux",
                 "font": { "face": "ComicShannsMono Nerd Font" },
-                "opacity": 50,
+                "opacity": 0,
                 "useAcrylic": true,
                 "colorScheme": "Catppuccin Mocha",
                 "source": "Microsoft.WSL"
