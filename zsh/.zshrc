@@ -21,3 +21,9 @@ alias cat='bat --paging=never'
 alias top='btop'
 
 fastfetch
+
+# edit Windows Terminal settings in Neovim, then back them up to dotfiles
+wtconf() {
+  local wt="/mnt/c/Users/ithelpdesk1/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json"
+  nvim "$wt" && cp "$wt" ~/dotfiles/windows-terminal/settings.json && echo "backed up to dotfiles"
+}
