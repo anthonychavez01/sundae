@@ -4,6 +4,7 @@ btop
 eza
 fastfetch
 fd
+figlet
 fzf
 gcc
 git
@@ -12,12 +13,16 @@ lazygit
 make
 nano
 neovim
+nodejs
+npm
+python
 ripgrep
 starship
 stow
 sudo
 tmux
 unzip
+wl-clipboard
 zoxide
 zsh
 zsh-autosuggestions
