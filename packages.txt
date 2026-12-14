@@ -17,6 +17,7 @@ nano
 neovim
 nodejs
 npm
+otf-comicshanns-nerd
 poppler
 python
 ripgrep
@@ -25,6 +26,7 @@ stow
 sudo
 tealdeer
 tmux
+ttf-dejavu
 unzip
 wl-clipboard
 yazi
