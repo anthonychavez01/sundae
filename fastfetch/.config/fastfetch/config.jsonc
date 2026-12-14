@@ -1,0 +1,33 @@
+{
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/logo.txt",
+    "color": {
+      "1": "#F38BA8",
+      "2": "#FAB387",
+      "3": "#F9E2AF",
+      "4": "#A6E3A1",
+      "5": "#74C7EC",
+      "6": "#CBA6F7"
+    },
+    "padding": { "top": 1, "right": 3 }
+  },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "#89B4FA" }
+  },
+  "modules": [
+    "title",
+    "separator",
+    { "type": "os",       "key": " OS" },
+    { "type": "kernel",   "key": " Kernel" },
+    { "type": "uptime",   "key": "󰅐 Uptime" },
+    { "type": "packages", "key": "󰏖 Packages" },
+    { "type": "shell",    "key": " Shell" },
+    { "type": "cpu",      "key": " CPU" },
+    { "type": "memory",   "key": " Memory" },
+    { "type": "disk",     "key": "󰋊 Disk", "folders": "/" },
+    "break",
+    "colors"
+  ]
+}

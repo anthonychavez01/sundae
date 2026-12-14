@@ -17,7 +17,7 @@ echo "==> Setting zsh as the shell"
 echo "==> Linking configs"
 [ -f ~/.zshrc ] && [ ! -L ~/.zshrc ] && mv ~/.zshrc ~/.zshrc.bak
 cd "$DOTFILES"
-for pkg in zsh starship tmux nvim bat; do
+for pkg in zsh starship tmux nvim bat fastfetch; do
   stow --restow "$pkg"
 done
 bat cache --build >/dev/null
