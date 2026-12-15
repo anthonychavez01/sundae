@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# sundae-install -- install sundae to a disk, in a VM or alongside Windows.
+#
+# Runs inside the sundae live ISO, as root:
+#   1. archinstall      you choose the disk, user, desktop and bootloader
+#   2. sundae-post.sh   adds the sundae setup to the new system
+#
+#   sundae-install          full install
+#   sundae-install --post   only step 2 (archinstall already finished and
+#                           the new system is still mounted under /mnt)
+set -euo pipefail
+
+SRC=/root/sundae
+pink=$'\e[38;2;243;139;168m'; blue=$'\e[38;2;137;180;250m'; bold=$'\e[1m'; off=$'\e[0m'
+say() { printf '%s==>%s %s\n' "$pink" "$off" "$*"; }
+
+if [ "$(id -u)" -ne 0 ]; then
+  echo "Run this as root (the live ISO logs you in as root)."
+  exit 1
+fi
+if [ ! -f "$SRC/sundae-post.sh" ]; then
+  echo "Can't find $SRC -- is this the sundae ISO?"
+  exit 1
+fi
+
+# --- internet is needed: packages are downloaded during the install --------
+if ! curl -fsI --max-time 8 https://archlinux.org >/dev/null 2>&1; then
+  cat <<EOF
+${bold}No internet connection.${off}
+  Cable / VM: it should work on its own -- check the network adapter.
+  Wi-Fi:      run  iwctl  then
+                station wlan0 scan
+                station wlan0 get-networks
+                station wlan0 connect "Your WiFi Name"
+              type  exit  and run sundae-install again.
+EOF
+  exit 1
+fi
+
+# --- step 1: archinstall ---------------------------------------------------
+if [ "${1:-}" != "--post" ]; then
+  clear
+  cat <<EOF
+${pink}${bold}sundae installer${off}
+
+archinstall opens next. Set these, then choose ${bold}Install${off}:
+
+  ${blue}Disk configuration${off}
+    ${bold}VM${off}         Partitioning -> Use a best-effort default partition layout
+                -> pick the VM's disk -> ext4.  (Erases only the VM's disk.)
+    ${bold}Dual boot${off}  Partitioning -> Manual partitioning -> pick the disk.
+                Leave every Windows partition alone. In the FREE SPACE create:
+                  1. 1 GiB, fat32, mountpoint /boot, mark it bootable (ESP)
+                  2. the rest, ext4, mountpoint /
+  ${blue}Bootloader${off}          Grub   (lets you pick sundae or Windows at startup)
+  ${blue}Authentication${off}      a root password, and a user marked as superuser (sudo)
+  ${blue}Profile${off}             Desktop -> KDE Plasma
+                      Graphics driver: VM -> All open-source; real PC -> your GPU
+  ${blue}Audio${off}               Pipewire
+  ${blue}Network configuration${off} Use NetworkManager
+  ${blue}Timezone${off}            yours, e.g. Asia/Kolkata
+
+If archinstall asks to chroot into the new system at the end, answer ${bold}no${off}.
+
+EOF
+  read -rp "Press Enter to start archinstall (Ctrl+C to cancel)... " _
+  archinstall
+fi
+
+# --- find the new system -----------------------------------------------------
+# archinstall leaves it mounted under /mnt (or /mnt/archinstall); take the
+# shortest mount there that looks like a real root file system.
+T=""
+while read -r m; do
+  if [ -f "$m/etc/os-release" ] && [ -d "$m/home" ] && [ -d "$m/usr/bin" ]; then
+    T="$m"
+    break
+  fi
+done < <(findmnt -rno TARGET | grep -E '^/mnt(/|$)' | awk '{ print length, $0 }' | sort -n | cut -d' ' -f2-)
+
+if [ -z "$T" ]; then
+  cat <<EOF
+${bold}Couldn't find the installed system under /mnt.${off}
+If archinstall finished, mount it and run the second half:
+  mount /dev/YOUR_ROOT_PARTITION /mnt
+  mount /dev/YOUR_BOOT_PARTITION /mnt/boot
+  sundae-install --post
+(lsblk lists the partitions.)
+EOF
+  exit 1
+fi
+say "New system found at $T"
+
+# --- step 2: add sundae --------------------------------------------------------
+mkdir -p "$T/opt"
+rm -rf "$T/opt/sundae"
+cp -r "$SRC" "$T/opt/sundae"
+
+virt="$(systemd-detect-virt 2>/dev/null || true)"
+arch-chroot "$T" bash /opt/sundae/sundae-post.sh "${virt:-none}"
+
+cat <<EOF
+
+${pink}${bold}sundae is installed.${off}
+Type  ${bold}reboot${off}  and remove the ISO (VM) or the USB stick (real PC).
+EOF
