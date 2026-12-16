@@ -24,7 +24,7 @@ fastfetch
 
 # edit Windows Terminal settings in Neovim, then back them up to dotfiles
 wtconf() {
-  local wt="/mnt/c/Users/ithelpdesk1/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json"
+  local wt="$(winhome)/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json"
   nvim "$wt" && cp "$wt" ~/dotfiles/windows-terminal/settings.json && echo "backed up to dotfiles"
 }
 
@@ -69,3 +69,25 @@ alias ga='git add'
 alias gc='git commit -m'
 alias gp='git push'
 alias lg='lazygit'
+
+# ---- Windows drive shortcuts (only inside WSL) ----
+if [[ -d /mnt/c ]]; then
+  # your Windows user folder (C:\Users\<you>), asked from Windows once per terminal
+  winhome() {
+    if [[ -z "${WINHOME:-}" ]]; then
+      local p
+      p="$(cd /mnt/c && /mnt/c/Windows/System32/cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')"
+      export WINHOME="$(wslpath "$p")"
+    fi
+    print -r -- "$WINHOME"
+  }
+  # c drive  -> go to your Windows user folder
+  # c yazi   -> browse it in yazi
+  c() {
+    case "$1" in
+      drive|"") cd "$(winhome)" ;;
+      yazi|y)   y "$(winhome)" ;;
+      *)        echo "usage: c drive | c yazi" ;;
+    esac
+  }
+fi
