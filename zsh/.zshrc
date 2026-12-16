@@ -20,7 +20,6 @@ alias tree='eza --tree'
 alias cat='bat --paging=never'
 alias top='btop'
 
-fastfetch
 
 # edit Windows Terminal settings in Neovim, then back them up to dotfiles
 wtconf() {
@@ -90,4 +89,11 @@ if [[ -d /mnt/c ]]; then
       *)        echo "usage: c drive | c yazi" ;;
     esac
   }
+fi
+
+# ---- sundae logo: once per terminal window ----
+# not again on reload, in tmux panes, inside nvim, or in a shell opened from another shell
+if [[ -z "$SUNDAE_LOGO_SHOWN" && -z "$TMUX" && -z "$NVIM" ]]; then
+  export SUNDAE_LOGO_SHOWN=1
+  fastfetch
 fi
