@@ -1,5 +1,14 @@
 # sundae
 
+```
+███████╗██╗   ██╗███╗   ██╗██████╗  █████╗ ███████╗
+██╔════╝██║   ██║████╗  ██║██╔══██╗██╔══██╗██╔════╝
+███████╗██║   ██║██╔██╗ ██║██║  ██║███████║█████╗
+╚════██║██║   ██║██║╚██╗██║██║  ██║██╔══██║██╔══╝
+███████║╚██████╔╝██║ ╚████║██████╔╝██║  ██║███████╗
+╚══════╝ ╚═════╝ ╚═╝  ╚═══╝╚═════╝ ╚═╝  ╚═╝╚══════╝
+```
+
 **sundae** is my personal Arch-Linux-based distribution: Arch Linux plus my own shell, editor, tools and theme, packaged so it can be rebuilt anywhere with a single command.
 
 It runs in three places:
@@ -31,6 +40,20 @@ Everything is themed in **[Catppuccin Mocha](https://catppuccin.com)**.
 ## Repository layout
 
 The folders are managed with **[GNU stow](https://www.gnu.org/software/stow/)**. Each folder mirrors the home directory, and `stow <folder>` links its files into place.
+
+```
+.
+├── zsh/            .zshrc
+├── starship/       .config/starship.toml
+├── tmux/           .config/tmux/tmux.conf
+├── nvim/           .config/nvim/        (LazyVim config)
+├── bat/            .config/bat/
+├── fastfetch/      .config/fastfetch/   (SUNDAE logo + layout)
+├── git/            .gitconfig
+├── sundae/         build-iso.sh, sundae-install, sundae-post.sh
+├── install.sh      sets up an existing Arch system
+└── packages.txt    every package sundae installs
+```
 
 ---
 
