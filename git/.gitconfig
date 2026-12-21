@@ -1,6 +1,6 @@
 [user]
-	name = chavez
-	email = chavez.ant100@gmail.com
+	name = anthonychavez01
+	email = 162944519+anthonychavez01@users.noreply.github.com
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
