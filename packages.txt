@@ -1,3 +1,4 @@
+archiso
 base
 bat
 btop
@@ -20,6 +21,7 @@ npm
 otf-comicshanns-nerd
 poppler
 python
+reflector
 ripgrep
 starship
 stow
