@@ -47,7 +47,7 @@ sed -i 's|^file_permissions=(|file_permissions=(\n  ["/usr/local/bin/sundae-inst
   "$PROFILE/profiledef.sh"
 
 say "Building (15-30 minutes, needs internet and ~10 GB free)"
-rm -rf "$OUT"
+sudo rm -rf "$OUT"
 sudo mkarchiso -v -w "$WORK" -o "$OUT" "$PROFILE"
 sudo rm -rf "$WORK"
 
