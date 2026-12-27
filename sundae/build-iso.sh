@@ -15,6 +15,8 @@ WIN="/mnt/c/Users/ithelpdesk1"              # copy the ISO here for Windows, if 
 CONFIGS=(zsh starship tmux nvim bat fastfetch)
 
 say() { printf '\e[38;2;243;139;168m==>\e[0m %s\n' "$*"; }
+sudo -v   # ask for the password once, then keep it fresh for the whole build
+( while true; do sudo -n true; sleep 50; kill -0 "$$" 2>/dev/null || exit; done ) &
 
 say "Checking archiso is installed"
 sudo pacman -S --needed --noconfirm archiso
@@ -31,6 +33,7 @@ for pkg in "${CONFIGS[@]}"; do
 done
 cp "$DOT/packages.txt"       "$R/root/sundae/"
 cp "$HERE/sundae-post.sh"    "$R/root/sundae/"
+cp "$HERE/kde-setup.sh"      "$R/root/sundae/"
 cp "$HERE/sundae-install"    "$R/usr/local/bin/"
 
 say "Branding"

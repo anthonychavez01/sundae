@@ -57,6 +57,24 @@ while IFS=: read -r name _ uid _ _ home _; do
   echo "    set up user: $name"
 done < /etc/passwd
 
+# --- desktop: tiling, Catppuccin everywhere, blur, shortcuts ------------------
+# The system part runs now; the per-user part runs once at each user's first
+# KDE login (it needs a running desktop), then removes its autostart entry.
+if [ -f "$S/kde-setup.sh" ] && command -v kpackagetool6 >/dev/null; then
+  say "Preparing the sundae desktop"
+  bash "$S/kde-setup.sh" --system
+  mkdir -p /etc/skel/.config/autostart
+  printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=sundae desktop setup' \
+    "Exec=bash $S/kde-setup.sh --user --once" 'NoDisplay=true' 'X-KDE-autostart-phase=2' \
+    > /etc/skel/.config/autostart/sundae-desktop.desktop
+  while IFS=: read -r name _ uid _ _ home _; do
+    { [ "$uid" -ge 1000 ] && [ "$uid" -lt 60000 ] && [ -d "$home" ]; } || continue
+    install -d -o "$name" -g "$(id -gn "$name")" "$home/.config" "$home/.config/autostart"
+    install -m644 -o "$name" -g "$(id -gn "$name")" \
+      /etc/skel/.config/autostart/sundae-desktop.desktop "$home/.config/autostart/"
+  done < /etc/passwd
+fi
+
 # --- boot menu: call it sundae, and find Windows for dual boot -----------------
 if [ -f /etc/default/grub ]; then
   say "Boot menu: naming it sundae and looking for Windows"
